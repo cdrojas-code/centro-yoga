@@ -8,6 +8,7 @@ import sitio from '../data/sitio.json';
 import { waLink } from '../lib/utils';
 
 const wa = waLink(sitio.whatsapp, '¡Hola! Quisiera consultar por los planes y precios.');
+const waPrueba = waLink(sitio.whatsapp, '¡Hola! Quisiera reservar mi primera clase de prueba gratis.');
 ---
 
 <Base titulo="Precios" descripcion="Planes y precios de las clases de yoga.">
@@ -15,6 +16,13 @@ const wa = waLink(sitio.whatsapp, '¡Hola! Quisiera consultar por los planes y p
 
   <section class="seccion">
     <div class="contenedor">
+      {precios.promo && (
+        <div class="promo">
+          <p class="promo__etiqueta">Primera clase gratis</p>
+          <p class="promo__texto">{precios.promo}</p>
+          {waPrueba && <a href={waPrueba} class="btn btn--wa" target="_blank" rel="noopener"><IconoWhatsapp /> Reservar mi clase gratis</a>}
+        </div>
+      )}
       <TablaPrecios />
       {precios.nota && <p class="nota">{precios.nota}</p>}
       <div class="acciones" style="margin-top: 24px">
@@ -26,5 +34,17 @@ const wa = waLink(sitio.whatsapp, '¡Hola! Quisiera consultar por los planes y p
 </Base>
 
 <style>
+  .promo {
+    display: grid; gap: 10px; justify-items: start;
+    margin-bottom: 40px; padding: 24px 28px;
+    background: var(--blanco); border: 2px dashed var(--azafran); border-radius: var(--radio);
+    box-shadow: var(--sombra);
+  }
+  .promo__etiqueta {
+    margin: 0; padding: 4px 12px; border-radius: 999px;
+    background: var(--azafran); color: var(--tinta);
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .promo__texto { margin: 0; font-family: var(--serif); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); line-height: 1.25; color: var(--tinta); }
   .nota { margin-top: 28px; color: var(--tinta-suave); font-size: 0.95rem; }
 </style>

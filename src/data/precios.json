@@ -1,5 +1,6 @@
 {
   "intro": "Elegí el plan que mejor se adapte a tu ritmo. Todos los planes son mensuales y podés combinar cualquier clase de la grilla.",
+  "promo": "Tu primera clase es de prueba y es gratis. Vení a conocernos sin compromiso.",
   "planes": [
     {
       "nombre": "Clase suelta",
@@ -7,13 +8,13 @@
       "periodo": "por clase",
       "detalle": [
         "Cualquier clase de la grilla",
-        "Ideal para conocer el centro"
+        "La primera clase de prueba es gratis"
       ],
       "destacado": false
     },
     {
       "nombre": "1 vez por semana",
-      "precio": "$ 25.000",
+      "precio": "$ 30.000",
       "periodo": "por mes",
       "detalle": [
         "4 clases al mes",
@@ -23,7 +24,7 @@
     },
     {
       "nombre": "2 veces por semana",
-      "precio": "$ 42.000",
+      "precio": "$ 40.000",
       "periodo": "por mes",
       "detalle": [
         "8 clases al mes",
@@ -33,7 +34,7 @@
     },
     {
       "nombre": "Libre",
-      "precio": "$ 55.000",
+      "precio": "$ 50.000",
       "periodo": "por mes",
       "detalle": [
         "Todas las clases que quieras",
@@ -42,5 +43,5 @@
       "destacado": false
     }
   ],
-  "nota": "Precios vigentes. Consultá descuentos por pago en efectivo o transferencia."
+  "nota": "Precios vigentes a noviembre de 2026."
 }

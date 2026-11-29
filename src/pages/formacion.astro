@@ -4,13 +4,13 @@ import IconoWhatsapp from '../components/IconoWhatsapp.astro';
 import sitio from '../data/sitio.json';
 import { waLink } from '../lib/utils';
 
-const wa = waLink(sitio.whatsapp, '¡Hola! Quisiera recibir información sobre la formación de profesoras.');
+const wa = waLink(sitio.whatsapp, '¡Hola! Quisiera recibir información sobre la formación de Instructor de Yoga (valor y programa).');
 ---
 
-<PaginaContenido id="formacion" eyebrow="Profesorado">
+<PaginaContenido id="formacion" eyebrow="Formación">
   {wa && (
     <p style="margin-top: 32px">
-      <a href={wa} class="btn btn--wa" target="_blank" rel="noopener"><IconoWhatsapp /> Pedir el programa por WhatsApp</a>
+      <a href={wa} class="btn btn--wa" target="_blank" rel="noopener"><IconoWhatsapp /> Consultar valor y programa por WhatsApp</a>
     </p>
   )}
 </PaginaContenido>

@@ -74,6 +74,7 @@ singletons:
     file: src/data/precios.json
     fields:
       - { label: Texto introductorio, name: intro, widget: text, required: false }
+      - { label: Aviso destacado, name: promo, widget: text, required: false, hint: "Recuadro llamativo arriba de los planes, con botón de WhatsApp. Vacío = oculto." }
       - label: Planes
         name: planes
         widget: list
@@ -239,6 +240,6 @@ collections:
           - { label: Foto, name: imagen, widget: image, required: false }
           - { label: Texto, name: body, widget: markdown }
       - name: formacion
-        label: Formación de profesoras
+        label: Formación de Instructor de Yoga
         file: src/content/paginas/formacion.md
         fields: *campos_pagina

@@ -1,19 +1,44 @@
 ---
-titulo: Formación de profesoras
-subtitulo: Un programa para quienes quieren profundizar su práctica y compartir el yoga.
+titulo: Instructor de Yoga
+subtitulo: Una formación de 6 meses que recorre los métodos, técnicas y estilos del yoga de distintas escuelas.
 imagen: ""
 ---
 
-Describí la formación: duración, modalidad (presencial / mixta), días y horarios, y qué certificación se obtiene.
+En este curso conocés la totalidad de los métodos, técnicas y estilos del yoga de distintas escuelas. Esto te permite abarcar el yoga en profundidad: su ciencia y su origen.
 
-## Qué incluye
+El Centro Argentino de Yoga y Reiki está registrado y reconocido por la Federación Argentina de Yoga (F.A.D.Y.) y la Alianza Argentina de Yoga.
 
-- Filosofía y textos clásicos del yoga
-- Asanas, alineación y secuenciación
-- Pranayama y meditación
-- Anatomía aplicada
-- Práctica de enseñanza supervisada
+## Modalidad y cursada
 
-## Próxima cohorte
+- **Duración:** 6 meses
+- **Modalidad:** presencial, online o mixta
+- **Encuentros:** el segundo sábado de cada mes, de 10 a 17 h
+- **Próximo inicio:** marzo de 2027
+- **Valor:** consultalo por WhatsApp
 
-Inicio: **marzo**. Cupos limitados. Escribinos por WhatsApp para recibir el programa completo.
+## Qué vas a aprender
+
+- Métodos, práctica y técnicas
+- Teoría, meditación y filosofía del yoga
+- Introducción al sánscrito
+- Yantras y mantras
+- Asanas: posturas y padavis
+- Pranayamas y mudras
+- Series de encastres
+- Alineación y lateralidad
+- Asimetría
+- Postura y contrapostura
+- Arme y desarme de las posturas
+
+## Material
+
+Recibís libros y material en PDF por correo electrónico.
+
+## Certificación
+
+Al finalizar recibís tu certificado avalado, que te habilita a seguir tu camino de formación:
+
+1. Profesorado
+2. Maestría
+3. Yogacharini
+4. Ayurveda

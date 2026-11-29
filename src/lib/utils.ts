@@ -4,6 +4,10 @@ import libro from '../data/libro.json';
 /** El libro se muestra (menú, portada y página) solo cuando se marca "Mostrar en la web" en el panel. */
 export const libroPublicado = Boolean((libro as { publicado?: boolean }).publicado && libro.titulo?.trim());
 
+/** Blog oculto por ahora: false lo saca del menú, del inicio y del sitemap, y /blog lleva al inicio.
+ *  Para activarlo, ponelo en true acá y en BLOG_ACTIVO de astro.config.mjs. */
+export const blogActivo = false;
+
 /** Link de Google Maps con indicaciones para llegar a una dirección. */
 export function comoLlegar(direccion: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccion)}`;
@@ -48,6 +52,7 @@ export async function eventosFuturos(limite?: number) {
 
 /** Entradas del blog publicadas (no borrador), de la más nueva a la más vieja. */
 export async function entradasPublicadas(limite?: number) {
+  if (!blogActivo) return [];
   const lista = (await getCollection('blog', ({ data }) => !data.borrador)).sort(
     (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime(),
   );

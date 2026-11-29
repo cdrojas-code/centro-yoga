@@ -266,6 +266,10 @@ content:
       - name: intro
         label: Texto de arriba
         type: text
+      - name: promo
+        label: Aviso destacado
+        type: text
+        description: "Se muestra en un recuadro llamativo arriba de los planes, con un botón de WhatsApp. Dejalo vacío para ocultarlo."
       - name: planes
         label: Planes
         type: object
@@ -333,7 +337,7 @@ content:
             type: rich-text
             description: "Usá «Título» de la barra para separar secciones (ej. El viaje a la India)."
       - name: formacion
-        label: Formación de profesoras
+        label: Formación de Instructor de Yoga
         type: file
         path: src/content/paginas/formacion.md
         format: yaml-frontmatter

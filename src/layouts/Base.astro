@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import sitio from '../data/sitio.json';
-import { libroPublicado, waLink, comoLlegar } from '../lib/utils';
+import { libroPublicado, blogActivo, waLink, comoLlegar } from '../lib/utils';
 import IconoWhatsapp from '../components/IconoWhatsapp.astro';
 
 interface Props {
@@ -26,7 +26,7 @@ const nav = [
   { href: '/formacion/', texto: 'Formación' },
   { href: '/sobre/', texto: 'Quién soy' },
   ...(libroPublicado ? [{ href: '/libro/', texto: 'El libro' }] : []),
-  { href: '/blog/', texto: 'Blog' },
+  ...(blogActivo ? [{ href: '/blog/', texto: 'Blog' }] : []),
   { href: '/contacto/', texto: 'Contacto' },
 ];
 const sinBarra = (s: string) => s.replace(/\/$/, '') || '/';
@@ -198,6 +198,8 @@ const esInicio = ruta === '/';
 
   .menu-btn {
     display: flex; flex-direction: column; gap: 5px;
+    align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px; /* área táctil recomendada */
     background: none; border: 0; padding: 10px; cursor: pointer;
   }
   .menu-btn__barra { width: 24px; height: 2px; background: var(--tinta); border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
@@ -227,7 +229,11 @@ const esInicio = ruta === '/';
     padding: 12px 4px; text-decoration: none; color: var(--tinta);
     font-weight: 600; border-bottom: 1px solid var(--arena);
   }
-  .nav__link--activo { color: var(--terracota-osc); }
+  /* La página actual no se marca solo con color (terracota vs. tinta tienen poco contraste entre sí) */
+  .nav__link--activo {
+    color: var(--terracota-osc);
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;
+  }
   .nav__wa { margin-top: 16px; justify-content: center; }
 
   @media (min-width: 1140px) {

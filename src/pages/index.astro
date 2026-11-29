@@ -135,7 +135,8 @@ const credenciales = ((sitio as { credenciales?: string }).credenciales ?? '').t
 
   .dos-col { display: grid; gap: 40px; align-items: center; }
   @media (min-width: 860px) { .dos-col { grid-template-columns: 1.2fr 1fr; } }
-  .retrato { aspect-ratio: 4 / 5; max-width: 420px; margin: 0 auto; }
+  /* Recorte 4:5 anclado arriba: las fotos de retrato suelen tener la cara en la parte superior */
+  .retrato { aspect-ratio: 4 / 5; max-width: 420px; margin: 0 auto; object-position: 50% 0; }
   .decoracion {
     aspect-ratio: 1;
     max-width: 220px;

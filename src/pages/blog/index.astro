@@ -2,7 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import CabeceraPagina from '../../components/CabeceraPagina.astro';
 import TarjetaEntrada from '../../components/TarjetaEntrada.astro';
-import { entradasPublicadas } from '../../lib/utils';
+import { entradasPublicadas, blogActivo } from '../../lib/utils';
+
+// Mientras el blog esté oculto, esta página lleva al inicio.
+if (!blogActivo) return Astro.redirect('/');
 
 const entradas = await entradasPublicadas();
 ---
