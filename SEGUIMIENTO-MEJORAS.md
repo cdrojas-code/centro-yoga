@@ -10,6 +10,22 @@ Checklist que sale de la auditoría del 29/11/2026, hecha por cuatro roles: UX R
 
 ---
 
+## Estado de publicación
+
+Los cambios de la Prioridad 1, la página de Reiki y el menú nuevo están en la rama **`dev`** (commit `49c6434`, 29/11/2026). **Todavía no están en producción** (`main`).
+
+- [ ] **Mostrarle los cambios al cliente y conseguir su aprobación.** Hoy solo se pueden ver en local con `npm run dev`, en http://localhost:4321.
+- [ ] **Arreglar el build de vista previa de Cloudflare para `dev`.**
+  - Falló el 29/11/2026 (build `a94aabf0-4105-4408-b0ce-a9501f4206a6`, Cloudflare → Workers & Pages → `centro-yoga` → Builds).
+  - En local el build funciona. Sospechas:
+    - el script nuevo de imágenes (`sharp` en el entorno de Cloudflare);
+    - las vistas previas de ramas no están habilitadas en el worker.
+  - **Resolverlo antes de pasar a `main`:** si la causa es el script de imágenes, el build de producción también va a fallar. Cloudflare mantendría la versión anterior publicada, pero los cambios no saldrían.
+- [ ] **Pasar a producción:** `git switch main && git merge dev && git push origin main`. Después verificar los puntos de la Prioridad 1 en el sitio publicado y tildarlos acá.
+- [ ] **Después de publicar,** pedir en Search Console que se rastree `/reiki/` (Inspección de URLs → Solicitar indexación).
+
+---
+
 ## Prioridad 1: mayor impacto, menor esfuerzo
 
 Hecho en local el 29/11/2026. Falta publicarlo y verificarlo en producción.
