@@ -9,21 +9,24 @@ interface Props {
   descripcion?: string | null;
   imagen?: string | null;
   noindex?: boolean;
+  /** Mensaje prellenado del WhatsApp del menú y del botón flotante (por defecto, el general del sitio). */
+  waMensaje?: string;
 }
 
-const { titulo, descripcion, imagen, noindex = false } = Astro.props;
+const { titulo, descripcion, imagen, noindex = false, waMensaje } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · ${sitio.nombre}` : `${sitio.nombre} — ${sitio.eslogan}`;
 const desc = descripcion || sitio.descripcion;
 // Imagen al compartir el link (WhatsApp, redes): la de la página, la de portada o una genérica.
 const ogImagen = new URL(imagen || sitio.hero_imagen || '/og-imagen.png', Astro.site);
 const urlCanonica = new URL(Astro.url.pathname, Astro.site);
-const wa = waLink(sitio.whatsapp, sitio.whatsapp_mensaje);
+const wa = waLink(sitio.whatsapp, waMensaje || sitio.whatsapp_mensaje);
 
 // Links con barra final: así coinciden con la URL canónica y no hay redirección extra.
 const nav = [
   { href: '/horarios/', texto: 'Horarios' },
-  { href: '/precios/', texto: 'Precios' },
-  { href: '/formacion/', texto: 'Formación' },
+  { href: '/precios/', texto: 'Precios de yoga' },
+  { href: '/formacion/', texto: 'Instructorado' },
+  { href: '/reiki/', texto: 'Reiki' },
   { href: '/sobre/', texto: 'Quién soy' },
   ...(libroPublicado ? [{ href: '/libro/', texto: 'El libro' }] : []),
   ...(blogActivo ? [{ href: '/blog/', texto: 'Blog' }] : []),
@@ -253,6 +256,8 @@ const esInicio = ruta === '/';
   }
 
   .pie { background: var(--tinta); color: #e9e2d6; padding: 56px 0 24px; margin-top: 0; }
+  /* En celular, espacio extra abajo para que el botón flotante de WhatsApp no tape el pie */
+  @media (max-width: 719px) { .pie { padding-bottom: 96px; } }
   .pie a { color: #f3d8a8; }
   .pie__grid { display: grid; gap: 32px; }
   @media (min-width: 720px) { .pie__grid { grid-template-columns: 2fr 1.5fr 1fr; } }

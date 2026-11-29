@@ -1,0 +1,108 @@
+{
+  "intro": "El Reiki es una técnica japonesa de canalización de energía vital a través de las manos. Acompaña procesos de sanación física, emocional y espiritual, reduce el estrés y ayuda a recuperar el equilibrio interior.",
+  "empezar": "Si nunca hiciste Reiki, empezá por Reiki Usui Niveles 1 y 2: es la base de todas las demás maestrías.",
+  "cursos": [
+    {
+      "nombre": "Reiki Usui · Niveles 1 y 2",
+      "detalle": "Para empezar: autotratamiento, sesiones a otras personas y a distancia.",
+      "precio": "$ 124.500",
+      "grupo": "usui"
+    },
+    {
+      "nombre": "Reiki Usui · Nivel 3 y Maestría",
+      "detalle": "Para quienes ya hicieron los niveles 1 y 2 y quieren completar la formación.",
+      "precio": "$ 124.500",
+      "grupo": "usui"
+    },
+    {
+      "nombre": "Reiki Usui · Nivel 1 a Maestro",
+      "detalle": "El método tradicional completo, desde el primer nivel hasta la maestría. Para practicar, dar sesiones y enseñar.",
+      "precio": "$ 168.500",
+      "destacado": true,
+      "grupo": "usui"
+    },
+    {
+      "nombre": "Kundalini Reiki",
+      "detalle": "Activación de la energía vital Kundalini.",
+      "precio": "$ 136.500",
+      "grupo": "maestria",
+      "niveles": "Practicante y Maestro"
+    },
+    {
+      "nombre": "Reiki Kármico y Sanación de Vidas Pasadas",
+      "detalle": "Liberación de patrones kármicos y vínculos que se repiten.",
+      "precio": "$ 116.500",
+      "grupo": "maestria",
+      "niveles": "Practicante y Maestro"
+    },
+    {
+      "nombre": "Sanación Ancestral",
+      "detalle": "Sanación de los vínculos familiares y del árbol genealógico.",
+      "precio": "$ 116.500",
+      "grupo": "maestria",
+      "niveles": "Practicante y Maestro"
+    },
+    {
+      "nombre": "Registros Akáshicos",
+      "detalle": "Lecturas en el Akasha para encontrar respuestas sobre la propia misión y el camino de vida.",
+      "precio": "$ 168.500",
+      "grupo": "maestria",
+      "niveles": "Practicante y Maestro"
+    },
+    {
+      "nombre": "Activación del Tercer Ojo y Glándula Pineal",
+      "detalle": "Activación de la intuición y de los centros energéticos superiores.",
+      "precio": "$ 129.500",
+      "grupo": "maestria",
+      "niveles": "Practicante y Maestro"
+    },
+    {
+      "nombre": "Desprogramación Energética de Horus",
+      "detalle": "Reiki egipcio para liberar bloqueos e implantes energéticos.",
+      "precio": "$ 129.500",
+      "grupo": "maestria",
+      "niveles": "Practicante y Maestro"
+    },
+    {
+      "nombre": "Reiki con Cristales, Gemas y Aromas",
+      "detalle": "Uso de cristales, gemas y aromas en las sesiones.",
+      "precio": "$ 129.500",
+      "grupo": "maestria",
+      "niveles": "Practicante y Maestro"
+    },
+    {
+      "nombre": "Péndulo y Cristales",
+      "detalle": "Trabajo con péndulo y cristales para la armonización energética.",
+      "precio": "$ 124.500",
+      "grupo": "maestria",
+      "niveles": "Practicante y Maestro"
+    },
+    {
+      "nombre": "Reiki con Ángeles",
+      "detalle": "Terapias y conexión angélica aplicadas al Reiki.",
+      "precio": "$ 124.500",
+      "grupo": "maestria"
+    },
+    {
+      "nombre": "Reiki Tántrico",
+      "detalle": "Trabajo energético con la energía Kundalini y el Tantra.",
+      "precio": "$ 124.500",
+      "grupo": "maestria",
+      "niveles": "Practicante y Maestro"
+    },
+    {
+      "nombre": "Sanación Esénica",
+      "detalle": "Reiki esenio para sesiones y enseñanza.",
+      "precio": "$ 116.500",
+      "grupo": "maestria",
+      "niveles": "Practicante y Maestro"
+    },
+    {
+      "nombre": "Ho'oponopono",
+      "detalle": "Técnicas de sanación hawaiana a través del perdón y la gratitud.",
+      "precio": "Consultar",
+      "grupo": "maestria"
+    }
+  ],
+  "nota": "Precios vigentes a noviembre de 2026."
+}

@@ -1,4 +1,5 @@
 ---
+import precios from '../data/precios.json';
 import Base from '../layouts/Base.astro';
 import CabeceraPagina from '../components/CabeceraPagina.astro';
 import GrillaHorarios from '../components/GrillaHorarios.astro';
@@ -12,7 +13,7 @@ const eventos = await eventosFuturos();
 const wa = waLink(sitio.whatsapp, '¡Hola! Quiero reservar una clase de yoga.');
 ---
 
-<Base titulo="Horarios" descripcion="Días y horarios de las clases de yoga, y próximos talleres. Reservá tu clase por WhatsApp.">
+<Base titulo="Horarios" descripcion="Días y horarios de las clases de yoga, y próximos talleres. Reservá tu clase por WhatsApp." waMensaje="¡Hola! Quisiera reservar una clase de yoga.">
   <CabeceraPagina
     eyebrow="Clases"
     titulo="Horarios"
@@ -27,6 +28,7 @@ const wa = waLink(sitio.whatsapp, '¡Hola! Quiero reservar una clase de yoga.');
       </div>
       <aside class="horarios__info">
         <h2 class="horarios__titulo">Cómo empezar</h2>
+        {(precios as { promo?: string }).promo?.trim() && <p class="horarios__promo">✦ Tu primera clase es de prueba y es gratis</p>}
         {horarios.aviso && <p>{horarios.aviso}</p>}
         <p>Si es tu primera vez, escribinos y te contamos cuál es la clase ideal para vos.</p>
         <div class="acciones">
@@ -66,6 +68,10 @@ const wa = waLink(sitio.whatsapp, '¡Hola! Quiero reservar una clase de yoga.');
   .horarios__info { max-width: 40rem; }
   @media (min-width: 980px) { .horarios__info { position: sticky; top: 100px; padding-top: 12px; } }
   .horarios__titulo { font-size: 1.9rem; }
+  .horarios__info .horarios__promo {
+    display: inline-block; margin: 0 0 12px; padding: 5px 12px; border-radius: 999px;
+    background: var(--azafran); color: var(--tinta); font-size: 0.9rem; font-weight: 700;
+  }
   .horarios__info p { color: var(--tinta-suave); }
   .horarios__info .acciones { margin-top: 20px; }
 

@@ -10,7 +10,7 @@ type Link = { texto: string; url: string };
 const links = ((libro.links ?? []) as Link[]).filter((l) => l?.texto && l?.url);
 ---
 
-<Base titulo={libro.titulo} descripcion={libro.subtitulo} imagen={libro.portada}>
+<Base titulo={libro.titulo} descripcion={libro.subtitulo} imagen={libro.portada} waMensaje={`¡Hola! Quisiera comprar el libro «${libro.titulo}».`}>
   <section class="seccion libro">
     <div class="contenedor libro__grid">
       <div class="libro__portada">

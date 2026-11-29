@@ -1,0 +1,182 @@
+---
+// Página de Reiki (src/data/reiki.json, editable desde el panel).
+// Arriba, el camino de Reiki Usui en escalones; abajo, las demás maestrías en una lista compacta.
+import Base from '../layouts/Base.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import IconoWhatsapp from '../components/IconoWhatsapp.astro';
+import reiki from '../data/reiki.json';
+import sitio from '../data/sitio.json';
+import { waLink } from '../lib/utils';
+
+type Curso = { nombre?: string; detalle?: string; precio?: string; destacado?: boolean; grupo?: string; niveles?: string };
+const cursos = ((reiki.cursos ?? []) as Curso[]).filter((c) => c?.nombre?.trim());
+const usui = cursos.filter((c) => c.grupo === 'usui');
+const maestrias = cursos.filter((c) => c.grupo !== 'usui');
+const empezar = ((reiki as { empezar?: string }).empezar ?? '').trim();
+
+const consultar = (nombre: string) => waLink(sitio.whatsapp, `¡Hola! Quisiera información sobre el curso de ${nombre}.`);
+const wa = waLink(sitio.whatsapp, '¡Hola! Quisiera información sobre los cursos de Reiki.');
+const aConsultar = (p?: string) => !p?.trim() || p.trim().toLowerCase() === 'consultar';
+
+// Ahorro del curso completo frente a hacer los otros niveles de Usui por separado.
+const pesos = (p?: string) => Number((p ?? '').replace(/\D/g, '')) || 0;
+const completo = usui.find((c) => c.destacado);
+const separados = usui.filter((c) => !c.destacado && pesos(c.precio) > 0);
+const ahorro = completo && separados.length > 1 ? separados.reduce((s, c) => s + pesos(c.precio), 0) - pesos(completo.precio) : 0;
+const fmt = (n: number) => `$ ${n.toLocaleString('es-AR')}`;
+---
+
+<Base
+  titulo="Reiki"
+  descripcion="Cursos de Reiki Usui y otras maestrías energéticas, con niveles de Practicante y Maestro."
+  waMensaje="¡Hola! Quisiera información sobre los cursos de Reiki."
+>
+  <CabeceraPagina eyebrow="Reiki" titulo="Cursos de Reiki" subtitulo={reiki.intro} />
+
+  {usui.length > 0 && (
+    <section class="seccion" aria-labelledby="usui-titulo">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <span class="eyebrow">El camino tradicional</span>
+          <h2 id="usui-titulo">Reiki Usui</h2>
+          {empezar && <p class="empezar"><strong>¿Por dónde empiezo?</strong> {empezar}</p>}
+        </div>
+        <ol class="usui" role="list">
+          {usui.map((c, i) => {
+            const link = consultar(c.nombre!);
+            return (
+              <li class:list={['usui__paso tarjeta', { 'usui__paso--destacado': c.destacado }]}>
+                {c.destacado
+                  ? <span class="badge-montado">{ahorro > 0 ? `Conviene · ahorrás ${fmt(ahorro)}` : 'Formación completa'}</span>
+                  : <span class="usui__numero" aria-hidden="true">{i + 1}</span>}
+                <h3 class="usui__nombre">{c.nombre}</h3>
+                {c.detalle && <p class="usui__detalle">{c.detalle}</p>}
+                <p class:list={['usui__precio', { 'usui__precio--consultar': aConsultar(c.precio) }]}>
+                  {aConsultar(c.precio) ? 'Precio a consultar' : c.precio}
+                </p>
+                {link && (
+                  <a href={link} class:list={['btn', c.destacado ? 'btn--wa' : 'btn--borde']} target="_blank" rel="noopener">
+                    {c.destacado && <IconoWhatsapp />} Consultar<span class="sr-only"> por {c.nombre}</span>
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {maestrias.length > 0 && (
+    <section class="seccion seccion--alt" aria-labelledby="maestrias-titulo">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <span class="eyebrow">Especializaciones</span>
+          <h2 id="maestrias-titulo">Otras maestrías</h2>
+          <p class="lead">Tocá un curso para consultarlo por WhatsApp.</p>
+        </div>
+        <ul class="maestrias tarjeta" role="list">
+          {maestrias.map((c) => {
+            const link = consultar(c.nombre!);
+            const contenido = (
+              <>
+                <span class="maestria__texto">
+                  <span class="maestria__nombre">{c.nombre}</span>
+                  {c.detalle && <span class="maestria__detalle">{c.detalle}</span>}
+                  {c.niveles && <span class="maestria__niveles">{c.niveles}</span>}
+                </span>
+                <span class:list={['maestria__precio', { 'maestria__precio--consultar': aConsultar(c.precio) }]}>
+                  {aConsultar(c.precio) ? 'A consultar' : c.precio}
+                  <span class="maestria__flecha" aria-hidden="true">→</span>
+                </span>
+              </>
+            );
+            return (
+              <li>
+                {link
+                  ? <a href={link} class="maestria" target="_blank" rel="noopener">{contenido}</a>
+                  : <div class="maestria">{contenido}</div>}
+              </li>
+            );
+          })}
+        </ul>
+        {reiki.nota && <p class="nota">{reiki.nota}</p>}
+        <p class="cruce">¿Buscás clases de yoga? <a href="/precios/">Ver los precios de yoga →</a></p>
+      </div>
+    </section>
+  )}
+
+  {cursos.length === 0 && (
+    <section class="seccion">
+      <div class="contenedor">
+        <p class="vacio">Pronto vamos a publicar los cursos de Reiki. Mientras tanto, consultanos.</p>
+      </div>
+    </section>
+  )}
+
+  {wa && (
+    <section class="seccion cierre">
+      <div class="contenedor">
+        <h2>¿Tenés dudas sobre qué curso hacer?</h2>
+        <p class="lead">Escribinos y te ayudamos a elegir el camino que mejor se adapte a vos.</p>
+        <a href={wa} class="btn btn--wa" target="_blank" rel="noopener"><IconoWhatsapp /> Consultar por WhatsApp</a>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .empezar { margin: 12px 0 0; max-width: 44rem; padding: 14px 18px; background: var(--blanco); border-left: 4px solid var(--salvia); border-radius: 8px; color: var(--tinta); }
+
+  /* Reiki Usui: tres escalones */
+  .usui { list-style: none; margin: 0; padding: 12px 0 0; display: grid; gap: 28px 20px; }
+  @media (min-width: 900px) { .usui { grid-template-columns: repeat(3, 1fr); align-items: stretch; } }
+  .usui__paso { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 30px 26px 26px; border: 2px solid transparent; overflow: visible; }
+  .usui__paso--destacado { border-color: var(--terracota); }
+  .usui__numero {
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px;
+    background: var(--crema-2); color: var(--terracota-osc); font-weight: 700;
+  }
+  .badge-montado {
+    position: absolute; top: 0; left: 22px; transform: translateY(-50%);
+    background: var(--azafran); color: var(--tinta);
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 999px;
+  }
+  .usui__nombre { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  .usui__detalle { margin: 0; color: var(--tinta-suave); flex: 1; }
+  .usui__precio { margin: 4px 0 6px; font-family: var(--serif); font-size: 2rem; font-weight: 600; color: var(--terracota-osc); }
+  .usui__precio--consultar { font-family: var(--sans); font-size: 1rem; color: var(--tinta-suave); }
+  .usui__paso .btn { align-self: flex-start; }
+
+  /* Otras maestrías: lista compacta, cada renglón abre WhatsApp */
+  .maestrias { list-style: none; margin: 0; padding: 6px 0; }
+  .maestrias li + li { border-top: 1px solid var(--arena); }
+  .maestria {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 24px; color: inherit; text-decoration: none;
+  }
+  a.maestria:hover { background: var(--crema); }
+  a.maestria:hover .maestria__flecha { transform: translateX(3px); }
+  .maestria__texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .maestria__nombre { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1.2; color: var(--tinta); }
+  .maestria__detalle { color: var(--tinta-suave); }
+  .maestria__niveles {
+    align-self: flex-start; margin-top: 2px; padding: 2px 10px; border-radius: 999px;
+    background: color-mix(in srgb, var(--salvia) 16%, transparent); color: #4e6753;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .maestria__precio { flex-shrink: 0; display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; color: var(--terracota-osc); white-space: nowrap; }
+  .maestria__precio--consultar { font-family: var(--sans); font-size: 0.95rem; color: var(--tinta-suave); }
+  .maestria__flecha { font-family: var(--sans); color: var(--terracota-osc); transition: transform 0.2s; }
+  @media (max-width: 560px) {
+    .maestria { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .maestria__flecha { transition: none; } a.maestria:hover .maestria__flecha { transform: none; } }
+
+  .nota { margin-top: 24px; color: var(--tinta-suave); font-size: 0.95rem; }
+  .cruce { margin: 12px 0 0; color: var(--tinta-suave); }
+  .cruce a { color: var(--terracota-osc); font-weight: 700; text-underline-offset: 4px; }
+  .cierre { text-align: center; }
+  .cierre .lead { margin-left: auto; margin-right: auto; }
+</style>

@@ -1,6 +1,7 @@
 ---
 // Galería de fotos del centro (src/data/galeria.json, editable desde el panel).
 // Cada foto abre una vista ampliada (<dialog>); sin JavaScript, el link abre la imagen directamente.
+import { imagen } from '../lib/imagenes';
 import galeria from '../data/galeria.json';
 
 type Foto = { imagen?: string; descripcion?: string };
@@ -17,9 +18,14 @@ const fotos = ((galeria.fotos ?? []) as Foto[]).filter((f) => f?.imagen?.trim())
       <ul class="galeria" role="list">
         {fotos.map((f) => (
           <li>
-            <a href={f.imagen} class="galeria__link" data-galeria>
-              <img src={f.imagen} alt={f.descripcion ?? ''} loading="lazy" decoding="async" />
-            </a>
+            {(() => {
+              const img = imagen(f.imagen);
+              return (
+                <a href={img.grande} class="galeria__link" data-galeria>
+                  <img src={img.src} srcset={img.srcset} sizes="(min-width: 860px) 33vw, 50vw" alt={f.descripcion ?? ''} loading="lazy" decoding="async" />
+                </a>
+              );
+            })()}
           </li>
         ))}
       </ul>

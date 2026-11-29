@@ -94,6 +94,27 @@ singletons:
           - { label: Marcar como "Recomendado", name: destacado, widget: boolean, default: false, required: false }
       - { label: Nota al pie, name: nota, widget: text, required: false }
 
+  - name: reiki
+    label: Reiki
+    icon: spa
+    file: src/data/reiki.json
+    fields:
+      - { label: Texto de arriba, name: intro, widget: text }
+      - { label: "¿Por dónde empiezo?", name: empezar, widget: text, required: false, hint: "Consejo para quien nunca hizo Reiki. Vacío = no se muestra." }
+      - label: Cursos
+        name: cursos
+        widget: list
+        label_singular: curso
+        collapsed: auto
+        summary: "{{fields.nombre}} — {{fields.precio}}"
+        fields:
+          - { label: Nombre del curso, name: nombre, widget: string }
+          - { label: Descripción corta, name: detalle, widget: text, required: false }
+          - { label: Precio, name: precio, widget: string, required: false, hint: "Tal cual se muestra. Ej. $ 124.500 o Consultar" }
+          - { label: Sección, name: grupo, widget: select, default: maestria, options: [{ label: "Reiki Usui (escalones de arriba)", value: usui }, { label: "Otras maestrías (lista de abajo)", value: maestria }] }
+          - { label: Niveles, name: niveles, widget: string, required: false, hint: "Opcional. Ej. Practicante y Maestro" }
+          - { label: Resaltar como «Formación completa», name: destacado, widget: boolean, default: false, required: false }
+      - { label: Nota de abajo, name: nota, widget: string, required: false }
   - name: galeria
     label: Fotos del centro
     icon: photo_library

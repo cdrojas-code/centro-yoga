@@ -1,4 +1,5 @@
 ---
+import { imagen } from '../lib/imagenes';
 // Logos institucionales: el centro está registrado y reconocido por la F.A.D.Y. y la Alianza Argentina de Yoga.
 // variante "banda": franja propia (inicio). variante "compacta": bloque dentro de una página (formación).
 interface Props { variante?: 'banda' | 'compacta' }
@@ -16,7 +17,7 @@ const logos = [
     <p class="reconocimientos__titulo" id={`reconocimientos-${variante}`}>Centro registrado y reconocido por</p>
     <ul class="reconocimientos__logos" role="list">
       {logos.map((l) => (
-        <li><img src={l.src} alt={l.alt} width={l.w} height={l.h} loading="lazy" decoding="async" /></li>
+        <li><img src={imagen(l.src).grande} alt={l.alt} width={l.w} height={l.h} loading="lazy" decoding="async" /></li>
       ))}
     </ul>
   </div>

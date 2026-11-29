@@ -14,6 +14,22 @@ const COOKIE = 'acceso_web';
 const DURACION = 60 * 60 * 24 * 30; // 30 días
 const LIBRES = [/^\/admin(\/|$)/, /^\/favicon\.svg$/, /^\/favicon-32\.png$/, /^\/logo-96\.png$/, /^\/og-imagen\.png$/];
 
+// Caché del navegador: sin esto, Cloudflare manda "max-age=0" y cada visita vuelve a pedir todo.
+// - /_astro/* lleva un hash en el nombre (cambia con cada build): se guarda un año.
+// - /_opt/* son las versiones optimizadas de las fotos, se regeneran en cada build: un día.
+// - Fotos, íconos y fuentes subidos al panel pueden reemplazarse con el mismo nombre: un día.
+// El HTML no se toca: siempre se revalida, así los cambios del panel se ven enseguida.
+function conCache(res, ruta) {
+  if (!res.ok) return res;
+  let valor = null;
+  if (ruta.startsWith('/_astro/')) valor = 'public, max-age=31536000, immutable';
+  else if (/\.(jpe?g|png|webp|avif|gif|svg|ico|woff2?)$/i.test(ruta)) valor = 'public, max-age=86400';
+  if (!valor) return res;
+  const nueva = new Response(res.body, res);
+  nueva.headers.set('Cache-Control', valor);
+  return nueva;
+}
+
 export default {
   async fetch(request, env) {
     // www.dominio → dominio (una sola dirección para Google y para compartir).
@@ -24,7 +40,7 @@ export default {
     }
 
     if (String(env.MANTENIMIENTO).toLowerCase() !== 'true') {
-      return env.ASSETS.fetch(request);
+      return conCache(await env.ASSETS.fetch(request), pedidoUrl.pathname);
     }
 
     const url = new URL(request.url);

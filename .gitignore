@@ -5,3 +5,5 @@ dist/
 .DS_Store
 .wrangler/
 .dev.vars
+# Versiones optimizadas de las fotos: las genera scripts/imagenes.mjs en cada build
+public/_opt/

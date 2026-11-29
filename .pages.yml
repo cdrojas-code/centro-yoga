@@ -359,6 +359,64 @@ content:
             label: Texto
             type: rich-text
             description: "Duración, modalidad, qué incluye, próxima cohorte…"
+      - name: reiki
+        label: Reiki
+        type: file
+        path: src/data/reiki.json
+        format: json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: intro
+            label: Texto de arriba
+            type: text
+          - name: empezar
+            label: "¿Por dónde empiezo?"
+            type: text
+            description: "Consejo para quien nunca hizo Reiki. Vacío = no se muestra."
+          - name: cursos
+            label: Cursos
+            type: object
+            description: "Tocá un curso para abrirlo. Podés arrastrarlos para cambiar el orden."
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{nombre} — {precio}"
+            fields:
+              - name: nombre
+                label: Nombre del curso
+                type: string
+                required: true
+              - name: detalle
+                label: Descripción corta
+                type: text
+              - name: precio
+                label: Precio
+                type: string
+                description: "Tal cual se muestra. Ej. $ 124.500 o Consultar"
+              - name: grupo
+                label: Sección
+                type: select
+                default: maestria
+                options:
+                  values:
+                    - value: usui
+                      label: Reiki Usui (escalones de arriba)
+                    - value: maestria
+                      label: Otras maestrías (lista de abajo)
+              - name: niveles
+                label: Niveles
+                type: string
+                description: "Opcional. Ej. Practicante y Maestro"
+              - name: destacado
+                label: Resaltar como «Formación completa»
+                type: boolean
+                default: false
+          - name: nota
+            label: Nota de abajo
+            type: string
+            description: "Ej. Precios vigentes a noviembre de 2026"
       - name: galeria
         label: Fotos del centro
         type: file

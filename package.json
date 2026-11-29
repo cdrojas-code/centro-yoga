@@ -4,8 +4,9 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "imagenes": "node scripts/imagenes.mjs",
+    "dev": "node scripts/imagenes.mjs && astro dev",
+    "build": "node scripts/imagenes.mjs && astro build",
     "preview": "astro preview"
   },
   "dependencies": {

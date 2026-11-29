@@ -11,8 +11,8 @@ const wa = waLink(sitio.whatsapp, '¡Hola! Quisiera consultar por los planes y p
 const waPrueba = waLink(sitio.whatsapp, '¡Hola! Quisiera reservar mi primera clase de prueba gratis.');
 ---
 
-<Base titulo="Precios" descripcion="Planes y precios de las clases de yoga.">
-  <CabeceraPagina eyebrow="Planes" titulo="Precios" subtitulo={precios.intro} />
+<Base titulo="Precios de yoga" descripcion="Planes y precios de las clases de yoga." waMensaje="¡Hola! Quisiera consultar por los planes y precios de las clases de yoga.">
+  <CabeceraPagina eyebrow="Clases de yoga" titulo="Precios" subtitulo={precios.intro} />
 
   <section class="seccion">
     <div class="contenedor">
@@ -25,6 +25,7 @@ const waPrueba = waLink(sitio.whatsapp, '¡Hola! Quisiera reservar mi primera cl
       )}
       <TablaPrecios />
       {precios.nota && <p class="nota">{precios.nota}</p>}
+      <p class="cruce">¿Buscás los cursos de Reiki? <a href="/reiki/">Ver cursos y precios de Reiki →</a></p>
       <div class="acciones" style="margin-top: 24px">
         <a href="/horarios/" class="btn btn--primario">Ver horarios</a>
         {wa && <a href={wa} class="btn btn--wa" target="_blank" rel="noopener"><IconoWhatsapp /> Consultar por WhatsApp</a>}
@@ -46,5 +47,7 @@ const waPrueba = waLink(sitio.whatsapp, '¡Hola! Quisiera reservar mi primera cl
     font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   }
   .promo__texto { margin: 0; font-family: var(--serif); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); line-height: 1.25; color: var(--tinta); }
+  .cruce { margin: 16px 0 0; color: var(--tinta-suave); }
+  .cruce a { color: var(--terracota-osc); font-weight: 700; text-underline-offset: 4px; }
   .nota { margin-top: 28px; color: var(--tinta-suave); font-size: 0.95rem; }
 </style>

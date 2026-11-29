@@ -113,3 +113,5 @@ La web se sirve con un Worker (`worker/index.js`, config en `wrangler.jsonc`) qu
 Probar en local: crear `.dev.vars` con `CLAVE_ACCESO=prueba`, `npm run build` y `npx wrangler dev`.
 
 Guía para quien edita la web: [GUIA-PANEL.md](GUIA-PANEL.md).
+
+Estado, pendientes y procesos del lanzamiento (despliegue, Search Console, Google Maps): [BITACORA.md](BITACORA.md).
