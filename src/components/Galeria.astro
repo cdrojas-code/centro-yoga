@@ -1,0 +1,74 @@
+---
+// Galería de fotos del centro (src/data/galeria.json, editable desde el panel).
+// Cada foto abre una vista ampliada (<dialog>); sin JavaScript, el link abre la imagen directamente.
+import galeria from '../data/galeria.json';
+
+type Foto = { imagen?: string; descripcion?: string };
+const fotos = ((galeria.fotos ?? []) as Foto[]).filter((f) => f?.imagen?.trim());
+---
+
+{fotos.length > 0 && (
+  <section class="seccion" aria-labelledby="galeria-titulo">
+    <div class="contenedor">
+      <div class="encabezado-seccion encabezado-seccion--centro">
+        <span class="eyebrow">El centro</span>
+        <h2 id="galeria-titulo">Un espacio para practicar</h2>
+      </div>
+      <ul class="galeria" role="list">
+        {fotos.map((f) => (
+          <li>
+            <a href={f.imagen} class="galeria__link" data-galeria>
+              <img src={f.imagen} alt={f.descripcion ?? ''} loading="lazy" decoding="async" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <dialog class="visor" aria-label="Foto ampliada">
+      <form method="dialog"><button class="visor__cerrar" aria-label="Cerrar">✕</button></form>
+      <img class="visor__img" src="" alt="" />
+    </dialog>
+  </section>
+)}
+
+<script>
+  const visor = document.querySelector<HTMLDialogElement>('.visor');
+  const img = visor?.querySelector<HTMLImageElement>('.visor__img');
+  if (visor && img && typeof visor.showModal === 'function') {
+    document.querySelectorAll<HTMLAnchorElement>('[data-galeria]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        img.src = a.href;
+        img.alt = a.querySelector('img')?.alt ?? '';
+        visor.showModal();
+      });
+    });
+    // Tocar fuera de la foto también cierra
+    visor.addEventListener('click', (e) => {
+      if (e.target === visor) visor.close();
+    });
+  }
+</script>
+
+<style>
+  .galeria { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 860px) { .galeria { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+  .galeria__link { display: block; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); }
+  .galeria__link img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.3s; }
+  .galeria__link:hover img { transform: scale(1.04); }
+  .galeria__link:focus-visible { outline: 3px solid var(--terracota-osc); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .galeria__link img { transition: none; }
+    .galeria__link:hover img { transform: none; }
+  }
+
+  .visor { padding: 0; border: 0; border-radius: var(--radio); max-width: min(94vw, 1100px); max-height: 92vh; background: #000; overflow: visible; }
+  .visor::backdrop { background: rgba(20, 15, 10, 0.85); }
+  .visor__img { display: block; max-width: min(94vw, 1100px); max-height: 92vh; object-fit: contain; border-radius: var(--radio); }
+  .visor__cerrar {
+    position: absolute; top: -14px; right: -14px; width: 44px; height: 44px; border-radius: 999px;
+    border: 0; background: var(--blanco); color: var(--tinta); font-size: 1.1rem; cursor: pointer; box-shadow: var(--sombra);
+  }
+  @media (max-width: 600px) { .visor__cerrar { top: 8px; right: 8px; } }
+</style>

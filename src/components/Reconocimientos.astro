@@ -1,0 +1,38 @@
+---
+// Logos institucionales: el centro está registrado y reconocido por la F.A.D.Y. y la Alianza Argentina de Yoga.
+// variante "banda": franja propia (inicio). variante "compacta": bloque dentro de una página (formación).
+interface Props { variante?: 'banda' | 'compacta' }
+const { variante = 'banda' } = Astro.props;
+
+const logos = [
+  { src: '/institucional/fady-escudo.png', alt: 'Federación Argentina de Yoga', w: 171, h: 194 },
+  { src: '/institucional/fady-centro-registrado.png', alt: 'Centro registrado en la F.A.D.Y., Federación Argentina de Yoga', w: 181, h: 183 },
+  { src: '/institucional/alianza-argentina-yoga.png', alt: 'Alianza Argentina de Yoga', w: 193, h: 193 },
+];
+---
+
+<section class:list={['reconocimientos', `reconocimientos--${variante}`]} aria-labelledby={`reconocimientos-${variante}`}>
+  <div class:list={{ contenedor: variante === 'banda' }}>
+    <p class="reconocimientos__titulo" id={`reconocimientos-${variante}`}>Centro registrado y reconocido por</p>
+    <ul class="reconocimientos__logos" role="list">
+      {logos.map((l) => (
+        <li><img src={l.src} alt={l.alt} width={l.w} height={l.h} loading="lazy" decoding="async" /></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .reconocimientos { text-align: center; }
+  .reconocimientos--banda { padding: 36px 0; background: var(--blanco); border-bottom: 1px solid var(--arena); }
+  .reconocimientos--compacta { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--arena); }
+  .reconocimientos__titulo {
+    margin: 0 0 20px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tinta-suave);
+  }
+  .reconocimientos__logos {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 40px;
+  }
+  .reconocimientos__logos img { display: block; width: auto; height: 96px; }
+  @media (min-width: 720px) { .reconocimientos__logos img { height: 112px; } }
+</style>

@@ -1,0 +1,56 @@
+---
+// Reseñas de Google elegidas a mano desde el panel (src/data/resenas.json) + links a la ficha de Google.
+import datos from '../data/resenas.json';
+import sitio from '../data/sitio.json';
+
+type Resena = { nombre?: string; estrellas?: number; texto?: string; fecha?: string };
+const resenas = ((datos.resenas ?? []) as Resena[]).filter((r) => r?.nombre?.trim() && r?.texto?.trim());
+const placeId = (datos.google_place_id ?? '').trim();
+const consulta = encodeURIComponent(`${sitio.nombre}, ${sitio.direccion}`);
+const verEnGoogle = `https://www.google.com/maps/search/?api=1&query=${consulta}${placeId ? `&query_place_id=${placeId}` : ''}`;
+const dejarResena = placeId ? `https://search.google.com/local/writereview?placeid=${placeId}` : '';
+const estrellas = (n?: number) => Math.min(5, Math.max(1, Math.round(n ?? 5)));
+---
+
+<section class="seccion seccion--alt" id="resenas" aria-labelledby="resenas-titulo">
+  <div class="contenedor">
+    <div class="encabezado-seccion encabezado-seccion--centro">
+      <span class="eyebrow">Reseñas</span>
+      <h2 id="resenas-titulo">Lo que dicen nuestras alumnas</h2>
+      <p class="lead">Opiniones de quienes practican en el centro, publicadas en Google.</p>
+    </div>
+
+    {resenas.length > 0 && (
+      <ul class:list={['grid resenas', resenas.length >= 3 ? 'grid--3' : 'grid--2']} role="list">
+        {resenas.map((r) => (
+          <li class="tarjeta resena">
+            <p class="resena__estrellas" aria-label={`${estrellas(r.estrellas)} de 5 estrellas`}>
+              <span aria-hidden="true">{'★'.repeat(estrellas(r.estrellas))}{'☆'.repeat(5 - estrellas(r.estrellas))}</span>
+            </p>
+            <blockquote class="resena__texto"><p>{r.texto}</p></blockquote>
+            <p class="resena__autor">
+              {r.nombre}
+              {r.fecha && <span class="resena__fecha"> · {r.fecha}</span>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <div class="acciones resenas__acciones">
+      <a href={verEnGoogle} class="btn btn--primario" target="_blank" rel="noopener">Ver todas las reseñas en Google</a>
+      {dejarResena && <a href={dejarResena} class="btn btn--borde" target="_blank" rel="noopener">Dejar una reseña</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .resenas { list-style: none; padding: 0; margin: 0 0 32px; }
+  .resena { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+  .resena__estrellas { margin: 0; color: var(--azafran); font-size: 1.15rem; letter-spacing: 0.1em; }
+  .resena__texto { margin: 0; padding: 0; border: 0; flex: 1; }
+  .resena__texto p { margin: 0; font-style: italic; color: var(--tinta); }
+  .resena__autor { margin: 0; font-weight: 700; color: var(--tinta); }
+  .resena__fecha { font-weight: 400; color: var(--tinta-suave); }
+  .resenas__acciones { justify-content: center; }
+</style>

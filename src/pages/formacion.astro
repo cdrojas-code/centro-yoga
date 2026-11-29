@@ -1,6 +1,7 @@
 ---
 import PaginaContenido from '../components/PaginaContenido.astro';
 import IconoWhatsapp from '../components/IconoWhatsapp.astro';
+import Reconocimientos from '../components/Reconocimientos.astro';
 import sitio from '../data/sitio.json';
 import { waLink } from '../lib/utils';
 
@@ -8,6 +9,7 @@ const wa = waLink(sitio.whatsapp, '¡Hola! Quisiera recibir información sobre l
 ---
 
 <PaginaContenido id="formacion" eyebrow="Formación">
+  <Reconocimientos variante="compacta" />
   {wa && (
     <p style="margin-top: 32px">
       <a href={wa} class="btn btn--wa" target="_blank" rel="noopener"><IconoWhatsapp /> Consultar valor y programa por WhatsApp</a>

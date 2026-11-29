@@ -1,0 +1,10 @@
+{
+  "fotos": [
+    { "imagen": "/uploads/centro-meditacion.jpg", "descripcion": "Alumnas meditando sobre los mats en la sala del centro" },
+    { "imagen": "/uploads/centro-postura-saludo.jpg", "descripcion": "Cuatro alumnas en postura de estocada con las manos en saludo" },
+    { "imagen": "/uploads/centro-relajacion.jpg", "descripcion": "Grupo en torsión acostada durante la relajación" },
+    { "imagen": "/uploads/centro-pelotas-estiramiento.jpg", "descripcion": "Alumnos estirándose sentados con pelotas de esferodinamia" },
+    { "imagen": "/uploads/centro-pelota-extension.jpg", "descripcion": "Extensión de espalda sobre pelotas, frente al mural de montañas" },
+    { "imagen": "/uploads/centro-practica-en-pareja.jpg", "descripcion": "Práctica en pareja espalda con espalda" }
+  ]
+}

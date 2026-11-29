@@ -12,7 +12,7 @@ import sitio from '../src/data/sitio.json';
 
 const COOKIE = 'acceso_web';
 const DURACION = 60 * 60 * 24 * 30; // 30 días
-const LIBRES = [/^\/admin(\/|$)/, /^\/favicon\.svg$/, /^\/og-imagen\.png$/];
+const LIBRES = [/^\/admin(\/|$)/, /^\/favicon\.svg$/, /^\/favicon-32\.png$/, /^\/logo-96\.png$/, /^\/og-imagen\.png$/];
 
 export default {
   async fetch(request, env) {
@@ -108,7 +108,7 @@ function paginaMantenimiento(claveIncorrecta) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${nombre} · Web en preparación</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -139,7 +139,7 @@ function paginaMantenimiento(claveIncorrecta) {
 </head>
 <body>
 <main>
-  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b5653a"/><g fill="none" stroke="#faf6ef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 18c-6 7-6 17 0 24 6-7 6-17 0-24z"/><path d="M32 42c-5-6-12-9-18-8 1 6 8 10 18 8z"/><path d="M32 42c5-6 12-9 18-8-1 6-8 10-18 8z"/></g></svg>
+  <img class="logo" src="/logo-96.png" alt="" width="76" height="76">
   <span class="eyebrow">${nombre}</span>
   <h1>Estamos preparando nuestra nueva web</h1>
   <p>Muy pronto vas a encontrar acá los horarios, precios, la formación de profesoras y todas las novedades del centro. Mientras tanto, escribinos:</p>

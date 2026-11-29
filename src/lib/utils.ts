@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import libro from '../data/libro.json';
+import resenasData from '../data/resenas.json';
 
 /** El libro se muestra (menú, portada y página) solo cuando se marca "Mostrar en la web" en el panel. */
 export const libroPublicado = Boolean((libro as { publicado?: boolean }).publicado && libro.titulo?.trim());
@@ -7,6 +8,11 @@ export const libroPublicado = Boolean((libro as { publicado?: boolean }).publica
 /** Blog oculto por ahora: false lo saca del menú, del inicio y del sitemap, y /blog lleva al inicio.
  *  Para activarlo, ponelo en true acá y en BLOG_ACTIVO de astro.config.mjs. */
 export const blogActivo = false;
+
+/** Reseñas: la sección, el link del menú y el de la portada aparecen solo cuando hay reseñas cargadas en el panel. */
+export const hayResenas = ((resenasData.resenas ?? []) as { nombre?: string; texto?: string }[]).some(
+  (r) => r?.nombre?.trim() && r?.texto?.trim(),
+);
 
 /** Link de Google Maps con indicaciones para llegar a una dirección. */
 export function comoLlegar(direccion: string): string {

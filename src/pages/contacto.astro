@@ -37,7 +37,7 @@ const numeroVisible = /^54911\d{8}$/.test(digitos)
             <h2 class="dato__titulo">Dirección</h2>
             <p>{sitio.direccion}</p>
             <p>
-              <a href={comoLlegar(sitio.direccion)} target="_blank" rel="noopener">
+              <a href={comoLlegar(`${sitio.nombre}, ${sitio.direccion}`)} target="_blank" rel="noopener">
                 Cómo llegar →
               </a>
             </p>

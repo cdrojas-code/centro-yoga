@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import sitio from '../data/sitio.json';
-import { libroPublicado, blogActivo, waLink, comoLlegar } from '../lib/utils';
+import { libroPublicado, blogActivo, hayResenas, waLink, comoLlegar } from '../lib/utils';
 import IconoWhatsapp from '../components/IconoWhatsapp.astro';
 
 interface Props {
@@ -27,6 +27,7 @@ const nav = [
   { href: '/sobre/', texto: 'Quién soy' },
   ...(libroPublicado ? [{ href: '/libro/', texto: 'El libro' }] : []),
   ...(blogActivo ? [{ href: '/blog/', texto: 'Blog' }] : []),
+  ...(hayResenas ? [{ href: '/#resenas', texto: 'Reseñas' }] : []),
   { href: '/contacto/', texto: 'Contacto' },
 ];
 const sinBarra = (s: string) => s.replace(/\/$/, '') || '/';
@@ -42,6 +43,7 @@ const fichaNegocio = {
   name: sitio.nombre,
   description: sitio.descripcion,
   url: Astro.site?.href,
+  logo: new URL('/logo.png', Astro.site).href,
   image: new URL(sitio.hero_imagen || '/og-imagen.png', Astro.site).href,
   ...(telefono && { telephone: `+${telefono}` }),
   ...(sitio.email && { email: sitio.email }),
@@ -66,7 +68,9 @@ const esInicio = ruta === '/';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={desc} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={urlCanonica} />
     <meta property="og:type" content="website" />
@@ -90,7 +94,7 @@ const esInicio = ruta === '/';
     <header class="cabecera">
       <div class="contenedor cabecera__fila">
         <a href="/" class="marca">
-          <img src="/favicon.svg" alt="" width="36" height="36" />
+          <img src="/logo-96.png" alt="" width="48" height="48" />
           <span>{sitio.nombre}</span>
         </a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal">
@@ -131,7 +135,7 @@ const esInicio = ruta === '/';
         <div>
           <p class="pie__titulo">Visitanos</p>
           {sitio.direccion && <p>{sitio.direccion}</p>}
-          {sitio.direccion && <p><a href={comoLlegar(sitio.direccion)} target="_blank" rel="noopener">Cómo llegar →</a></p>}
+          {sitio.direccion && <p><a href={comoLlegar(`${sitio.nombre}, ${sitio.direccion}`)} target="_blank" rel="noopener">Cómo llegar →</a></p>}
           {sitio.email && <p><a href={`mailto:${sitio.email}`}>{sitio.email}</a></p>}
         </div>
         <div>

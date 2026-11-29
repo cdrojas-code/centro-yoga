@@ -359,6 +359,74 @@ content:
             label: Texto
             type: rich-text
             description: "Duración, modalidad, qué incluye, próxima cohorte…"
+      - name: galeria
+        label: Fotos del centro
+        type: file
+        path: src/data/galeria.json
+        format: json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: fotos
+            label: Fotos
+            type: object
+            description: "Se muestran en el inicio. Quedan mejor de a 3 o 6. Podés arrastrarlas para cambiar el orden."
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{descripcion}"
+            fields:
+              - name: imagen
+                label: Foto
+                type: image
+                required: true
+              - name: descripcion
+                label: Qué se ve en la foto
+                type: string
+                required: true
+                description: "Una frase corta. La leen las personas ciegas y Google. Ej. Alumnas meditando en la sala"
+      - name: resenas
+        label: Reseñas
+        type: file
+        path: src/data/resenas.json
+        format: json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: google_place_id
+            label: Código de la ficha de Google
+            type: string
+            description: "No lo cambies: es el código del centro en Google Maps (para los botones «Ver en Google» y «Dejar una reseña»)."
+          - name: resenas
+            label: Reseñas
+            type: object
+            description: "Copiá desde Google las reseñas que quieras mostrar. Podés arrastrarlas para cambiar el orden."
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{nombre}"
+            fields:
+              - name: nombre
+                label: Nombre
+                type: string
+                required: true
+                description: "Tal como figura en Google. Ej. María G."
+              - name: estrellas
+                label: Estrellas
+                type: number
+                default: 5
+                min: 1
+                max: 5
+              - name: texto
+                label: Reseña
+                type: text
+                required: true
+              - name: fecha
+                label: Fecha (opcional)
+                type: string
+                description: "Ej. Octubre 2026"
       - name: libro
         label: El libro
         type: file

@@ -94,6 +94,39 @@ singletons:
           - { label: Marcar como "Recomendado", name: destacado, widget: boolean, default: false, required: false }
       - { label: Nota al pie, name: nota, widget: text, required: false }
 
+  - name: galeria
+    label: Fotos del centro
+    icon: photo_library
+    file: src/data/galeria.json
+    fields:
+      - label: Fotos
+        name: fotos
+        widget: list
+        label_singular: foto
+        collapsed: auto
+        summary: "{{fields.descripcion}}"
+        hint: "Se muestran en el inicio. Quedan mejor de a 3 o 6."
+        fields:
+          - { label: Foto, name: imagen, widget: image }
+          - { label: Qué se ve en la foto, name: descripcion, widget: string, hint: "Una frase corta. La leen las personas ciegas y Google." }
+  - name: resenas
+    label: Reseñas
+    icon: reviews
+    file: src/data/resenas.json
+    fields:
+      - { label: Código de la ficha de Google, name: google_place_id, widget: string, hint: "No lo cambies: es el código del centro en Google Maps." }
+      - label: Reseñas
+        name: resenas
+        widget: list
+        label_singular: reseña
+        collapsed: auto
+        summary: "{{fields.nombre}} — {{fields.estrellas}}★"
+        hint: "Copiá desde Google las reseñas que quieras mostrar."
+        fields:
+          - { label: Nombre, name: nombre, widget: string, hint: "Tal como figura en Google. Ej. María G." }
+          - { label: Estrellas, name: estrellas, widget: number, default: 5, min: 1, max: 5, value_type: int }
+          - { label: Reseña, name: texto, widget: text }
+          - { label: Fecha (opcional), name: fecha, widget: string, required: false, hint: "Ej. Octubre 2026" }
   - name: libro
     label: El libro
     icon: menu_book

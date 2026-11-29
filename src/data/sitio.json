@@ -1,11 +1,13 @@
 {
   "nombre": "Centro Argentino de Yoga y Reiki",
   "eslogan": "Encontrar tu mejor versión",
+  "credenciales": "Enseñando desde 2013 · Formadora de instructores de yoga · Autora de «El camino hacia la luz»",
+  "hero_imagen": "/uploads/centro-ronda.jpg",
   "descripcion": "Clases de yoga para todos los niveles, formación de Instructor de Yoga y talleres. Un camino de práctica nacido de años de enseñanza y de la tradición de la India.",
   "profesora": "Edith Lodoli",
   "whatsapp": "5491155675161",
   "whatsapp_mensaje": "¡Hola! Quisiera información sobre las clases de yoga.",
   "instagram": "https://www.instagram.com/centroargentinoyogayreiki/",
   "direccion": "Isabel la Católica 764, Lomas de Zamora, Buenos Aires, Argentina",
-  "mapa_embed": "https://maps.google.com/maps?q=Isabel+la+Cat%C3%B3lica+764,+Lomas+de+Zamora,+Buenos+Aires,+Argentina&z=16&output=embed"
+  "mapa_embed": "https://maps.google.com/maps?q=Centro+Argentino+de+Yoga+y+Reiki,+Isabel+la+Cat%C3%B3lica+764,+Lomas+de+Zamora&z=17&hl=es&output=embed"
 }

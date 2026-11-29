@@ -1,4 +1,7 @@
 ---
+import Reconocimientos from '../components/Reconocimientos.astro';
+import Galeria from '../components/Galeria.astro';
+import Resenas from '../components/Resenas.astro';
 import Base from '../layouts/Base.astro';
 import GrillaHorarios from '../components/GrillaHorarios.astro';
 import ListaEventos from '../components/ListaEventos.astro';
@@ -7,7 +10,7 @@ import IconoWhatsapp from '../components/IconoWhatsapp.astro';
 import sitio from '../data/sitio.json';
 import libro from '../data/libro.json';
 import { getEntry } from 'astro:content';
-import { eventosFuturos, entradasPublicadas, libroPublicado, waLink } from '../lib/utils';
+import { eventosFuturos, entradasPublicadas, libroPublicado, hayResenas, waLink } from '../lib/utils';
 
 const sobre = await getEntry('paginas', 'sobre');
 const formacion = await getEntry('paginas', 'formacion');
@@ -25,6 +28,7 @@ const credenciales = ((sitio as { credenciales?: string }).credenciales ?? '').t
         <h1>{sitio.eslogan}</h1>
         <p class="lead">{sitio.descripcion}</p>
         {credenciales && <p class="hero__credenciales">{credenciales}</p>}
+        {hayResenas && <p class="hero__resenas"><a href="#resenas"><span aria-hidden="true">★★★★★</span> Leé las reseñas de nuestras alumnas</a></p>}
         <div class="acciones">
           <a href="/horarios/" class="btn btn--primario">Ver horarios</a>
           {wa && (
@@ -36,6 +40,8 @@ const credenciales = ((sitio as { credenciales?: string }).credenciales ?? '').t
       </div>
     </div>
   </section>
+
+  <Reconocimientos />
 
   <section class="seccion">
     <div class="contenedor dos-col">
@@ -92,6 +98,10 @@ const credenciales = ((sitio as { credenciales?: string }).credenciales ?? '').t
     </div>
   </section>
 
+  <Galeria />
+
+  {hayResenas && <Resenas />}
+
   {entradas.length > 0 && (
     <section class="seccion seccion--alt">
       <div class="contenedor">
@@ -108,6 +118,9 @@ const credenciales = ((sitio as { credenciales?: string }).credenciales ?? '').t
 </Base>
 
 <style>
+  .hero__resenas { margin: 0 0 20px; }
+  .hero__resenas a { color: var(--tinta); font-weight: 600; text-underline-offset: 4px; }
+  .hero__resenas span { color: var(--azafran); letter-spacing: 0.08em; margin-right: 6px; }
   .hero {
     position: relative;
     padding: 72px 0 80px;

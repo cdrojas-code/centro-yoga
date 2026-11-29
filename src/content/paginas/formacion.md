@@ -1,7 +1,7 @@
 ---
 titulo: Instructor de Yoga
 subtitulo: Una formación de 6 meses que recorre los métodos, técnicas y estilos del yoga de distintas escuelas.
-imagen: ""
+imagen: /uploads/centro-encuentro-yoga.jpg
 ---
 
 En este curso conocés la totalidad de los métodos, técnicas y estilos del yoga de distintas escuelas. Esto te permite abarcar el yoga en profundidad: su ciencia y su origen.
