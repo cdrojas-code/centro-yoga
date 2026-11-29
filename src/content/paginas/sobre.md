@@ -9,7 +9,7 @@ Soy Maestra de Reiki Usui, con formación verificada por la Asociación de Maest
 
 También soy Maestra de Yoga Dance y dicto clases de esta disciplina.
 
-Además, soy autora del libro *El camino hacia la luz*.
+Además, soy autora del libro [*El camino hacia la luz*](/libro/).
 
 A través del Yoga, el Reiki, la meditación, el Ayurveda y diversas prácticas de sanación, acompaño a las personas en su camino hacia el equilibrio físico, mental, emocional y espiritual.
 

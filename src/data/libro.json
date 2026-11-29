@@ -1,11 +1,15 @@
 {
-  "publicado": false,
-  "titulo": "Título del libro",
-  "subtitulo": "Subtítulo del libro",
-  "portada": "",
-  "descripcion": "Acá va la descripción del libro: de qué trata, qué va a encontrar quien lo lea y por qué fue escrito.\n\nPodés escribir varios párrafos dejando una línea en blanco entre ellos.",
-  "cita": "Una frase destacada del libro.",
+  "publicado": true,
+  "titulo": "El camino hacia la luz",
+  "subtitulo": "Un viaje de transformación, yoga y Reiki",
+  "portada": "/uploads/el-camino-hacia-la-luz.webp",
+  "descripcion": "Una pérdida muy importante y un médico que le recomendó hacer yoga fueron el comienzo de un camino que le cambió la vida a Edith Lodoli. En este libro cuenta, en primera persona, cómo el yoga y el Reiki la ayudaron a sanar y cómo esa experiencia la llevó a formarse, a enseñar y a fundar el Centro Argentino de Yoga y Reiki.\n\nA lo largo de sus capítulos comparte lo que aprendió sobre las asanas y la respiración, la meditación y los colores de los chakras, el encuentro con el Reiki, las herramientas para el bienestar y los maestros que la acompañaron. El recorrido culmina con el viaje soñado a la India y los días de silencio en el áshram Aurovalley, a orillas del Ganges.\n\nUn libro para quienes atraviesan un momento difícil, para quienes practican yoga o Reiki y para quienes buscan reconectar con su paz interior.\n\nPublicado por Editorial Dunken.",
+  "cita": "Cuando te quedás en silencio, entendés que ser feliz no es un estado: es una decisión.",
   "links": [
+    {
+      "texto": "Comprar en Mercado Libre",
+      "url": "https://www.mercadolibre.com.ar/el-camino-hacia-la-luz/up/MLAU5038606181"
+    },
     {
       "texto": "Pedir el libro por WhatsApp",
       "url": "https://wa.me/5491155675161?text=%C2%A1Hola!%20Quiero%20comprar%20el%20libro."
