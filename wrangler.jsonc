@@ -14,7 +14,7 @@
   "vars": {
     // "true" = muestra "web en preparación" a quien no tenga el link de acceso.
     // "false" = web abierta al público. Cambiar, hacer commit y push.
-    "MANTENIMIENTO": "true"
+    "MANTENIMIENTO": "false"
   }
   // Secreto (no va acá): CLAVE_ACCESO → cargarlo en Cloudflare:
   // Workers & Pages → centro-yoga → Settings → Variables and Secrets → Add → tipo Secret.
